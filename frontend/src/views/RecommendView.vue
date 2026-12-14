@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { staticDemo } from '@/api/staticDemo'
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { BookOpen, Bot, ChartColumnIncreasing, Check, CircleHelp, Clock3, GraduationCap, Layers3, Lightbulb, RotateCcw, ShieldCheck, SlidersHorizontal, Sparkles, Target, UserRound } from '@lucide/vue'
@@ -167,6 +168,14 @@ function reset() {
   if (useProfile.value) applyProfile()
 }
 function restoreScheme(scheme: SavedSelectionScheme) { Object.assign(form,normalizeForm(scheme.form));savedSchemesOpen.value=false;notice.value=savedSchemes.signedIn ? '已恢复账号中的择校条件，请核对后重新生成；不会沿用旧的候选结果。' : '已恢复收藏条件，请核对后重新生成。不会沿用过期院校数据。';void goStep(1) }
+function tryDemoPlan() {
+  Object.assign(form, { school: ['星湾理工学院（演示）'], major: '计算机技术', degree: '本科',
+    graduation: String(currentYear), examYear: String(currentYear + 1), applyType: '专硕', studyMode: '全日制',
+    targetMajor: ['计算机技术'], targetRegion: ['江苏', '浙江'], examPreference: '只接受408',
+    scores: ['65', '60', '90', '105'], examSubjects: ['', '英语二', '数学二', '408'] })
+  void review()
+}
+
 async function review() {
   for (const index of [1, 2, 3]) {
     const problem = validateStep(form, index, currentYear)
@@ -189,7 +198,7 @@ async function review() {
   <div class="selection-page">
     <div class="selection-shell">
       <section class="selection-hero" :class="{ 'hero-assessment': step === 3 }" aria-labelledby="selection-title">
-        <div class="hero-copy"><h1 id="selection-title"><Target aria-hidden="true" />{{ hero.title }}<Sparkles class="title-sparkle" aria-hidden="true" /></h1><p>{{ hero.description }}</p>
+        <div class="hero-copy"><h1 id="selection-title"><Target aria-hidden="true" />{{ hero.title }}<Sparkles class="title-sparkle" aria-hidden="true" /></h1><p>{{ hero.description }}</p><button v-if="staticDemo && step === 1" class="primary-button" type="button" @click="tryDemoPlan">用示例条件生成方案</button>
           <div :class="{ 'assessment-intro-row': step === 3 }"><div class="hero-features"><div v-for="feature in hero.features" :key="feature.title"><component :is="feature.icon" aria-hidden="true" /><span><strong>{{ feature.title }}</strong><small>{{ feature.text }}</small></span></div></div><div v-if="step === 3" class="assessment-message"><p>接下来，一起看看你的学习情况吧～</p><span>如实记录，就是好的开始。</span></div></div>
         </div>
         <div v-if="hero.image" class="hero-companion" aria-hidden="true"><img :src="`/brand/reference-assets/characters/${hero.image}`" alt="" /><div class="speech-bubble">{{ hero.bubble }}<span>✦</span></div></div>
@@ -261,7 +270,7 @@ async function review() {
 
             <section v-if="step === 3" class="form-section"><h2><BookOpen />其他备考情况 <span>选填</span></h2><label class="sr-only" for="selection-preparation-notes">其他备考情况</label><textarea id="selection-preparation-notes" v-model="form.preparationNotes" maxlength="100" placeholder="例如跨专业、在职备考、复习难点等（100 字以内）" /></section>
             <div v-if="step === 4" class="form-body"><div v-if="generating" class="selection-generating" role="status"><Bot :size="30" /><h2>正在检索已有院校资料</h2><p>正在从全国院校筛选专业，并核对历年数据和模考成绩。</p></div><div v-else-if="generationError" class="selection-generating" role="alert"><p>{{ generationError }}</p><button type="button" class="primary-button" @click="review">重新读取资料</button></div><SelectionResults v-else-if="plan" :plan="plan" @ask="followUp" @adjust="goStep(2)" /></div>
-            <div v-if="step < 4" class="form-footer"><div class="defaults-note"><label><input :checked="useProfile && !!auth.user" type="checkbox" :disabled="!auth.user" @change="useProfile = ($event.target as HTMLInputElement).checked" />使用个人中心的已有资料作为默认值</label><p v-if="!auth.user">登录后可带入个人资料；也可以直接填写。</p><p v-else>仅用于本次填写，不会覆盖个人中心保存的资料。</p></div><p v-if="error" class="form-error" role="alert">{{ error }}</p><div class="form-actions"><button v-if="step === 1" class="secondary-button" type="button" @click="reset"><RotateCcw :size="15" />重置</button><button v-else class="secondary-button" type="button" @click="goStep(step - 1)">上一步</button><button class="primary-button" type="submit">{{ step === 1 ? '下一步：设定考研目标' : step === 2 ? '下一步：学习情况评估' : '生成择校方案' }}</button></div><p v-if="step === 3" class="generation-note">下一步将按真实资料筛选候选方案；生成后可向小怡追问依据与风险。</p></div>
+            <div v-if="step < 4" class="form-footer"><div class="defaults-note"><label><input :checked="useProfile && !!auth.user" type="checkbox" :disabled="!auth.user" @change="useProfile = ($event.target as HTMLInputElement).checked" />使用个人中心的已有资料作为默认值</label><p v-if="!auth.user">登录后可带入个人资料；也可以直接填写。</p><p v-else>仅用于本次填写，不会覆盖个人中心保存的资料。</p></div><p v-if="error" class="form-error" role="alert">{{ error }}</p><div class="form-actions"><button v-if="step === 1" class="secondary-button" type="button" @click="reset"><RotateCcw :size="15" />重置</button><button v-else class="secondary-button" type="button" @click="goStep(step - 1)">上一步</button><button class="primary-button" type="submit">{{ step === 1 ? '下一步：设定考研目标' : step === 2 ? '下一步：学习情况评估' : '生成择校方案' }}</button></div><p v-if="step === 3" class="generation-note">下一步将按演示资料筛选候选方案；生成后可向小怡追问依据与风险。</p></div>
             <div v-if="step === 4" class="result-footer"><button type="button" class="secondary-button" @click="goStep(2)">调整条件</button><button type="button" class="primary-button" :disabled="generating" @click="review">重新生成候选方案</button></div>
           </form>
         </section>

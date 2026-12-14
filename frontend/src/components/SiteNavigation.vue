@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { staticDemo } from '@/api/staticDemo'
 import { Menu } from '@lucide/vue'
 import { RouterLink } from 'vue-router'
 import BrandMark from '@/components/BrandMark.vue'
@@ -24,7 +25,7 @@ const navigation = [
     <nav class="desktop-navigation" aria-label="主要导航">
       <RouterLink v-for="item in navigation" :key="item.to" :to="item.to" class="nav-item" active-class="nav-item--active" :exact-active-class="item.to === '/' ? 'nav-item--active' : ''">{{ item.label }}</RouterLink>
       <span class="nav-divider" aria-hidden="true" />
-      <template v-if="auth.user"><RouterLink v-if="auth.user.roles.includes('ADMIN')" class="nav-item" to="/admin">管理后台</RouterLink><span class="nav-user">{{ auth.user.displayName || auth.user.username }}</span><button class="nav-login" type="button" @click="signOut">退出</button></template><RouterLink v-else class="nav-login" to="/login">登录</RouterLink>
+      <template v-if="auth.user"><RouterLink v-if="auth.user.roles.includes('ADMIN')" class="nav-item" to="/admin">管理后台</RouterLink><span class="nav-user">{{ auth.user.displayName || auth.user.username }}</span><button class="nav-login" type="button" @click="signOut">退出</button></template><RouterLink v-else-if="!staticDemo" class="nav-login" to="/login">登录</RouterLink>
     </nav>
     <div class="mobile-navigation">
       <Sheet>
@@ -33,7 +34,7 @@ const navigation = [
           <SheetHeader><SheetTitle class="text-left">小怡研选导航</SheetTitle></SheetHeader>
           <nav class="grid gap-2 px-4" aria-label="移动端导航">
             <SheetClose v-for="item in navigation" :key="item.to" as-child><RouterLink class="rounded-md px-3 py-3 font-medium hover:bg-accent" :to="item.to">{{ item.label }}</RouterLink></SheetClose>
-            <template v-if="auth.user"><span class="px-3 py-2">{{ auth.user.displayName || auth.user.username }}</span><SheetClose v-if="auth.user.roles.includes('ADMIN')" as-child><RouterLink class="px-3 py-3" to="/admin">管理后台</RouterLink></SheetClose><SheetClose as-child><button class="px-3 py-3 text-left" type="button" @click="signOut">退出</button></SheetClose></template><SheetClose v-else as-child><RouterLink class="rounded-md px-3 py-3 font-medium hover:bg-accent" to="/login">登录</RouterLink></SheetClose>
+            <template v-if="auth.user"><span class="px-3 py-2">{{ auth.user.displayName || auth.user.username }}</span><SheetClose v-if="auth.user.roles.includes('ADMIN')" as-child><RouterLink class="px-3 py-3" to="/admin">管理后台</RouterLink></SheetClose><SheetClose as-child><button class="px-3 py-3 text-left" type="button" @click="signOut">退出</button></SheetClose></template><SheetClose v-else-if="!staticDemo" as-child><RouterLink class="rounded-md px-3 py-3 font-medium hover:bg-accent" to="/login">登录</RouterLink></SheetClose>
           </nav>
         </SheetContent>
       </Sheet>

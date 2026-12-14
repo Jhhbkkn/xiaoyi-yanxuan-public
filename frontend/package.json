@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
+    "build:pages": "VITE_STATIC_DEMO=true npm run build -- --base=/xiaoyi-yanxuan-public/",
     "typecheck": "vue-tsc -b",
     "test": "node --test scripts/*.test.mjs",
     "preview": "vite preview"

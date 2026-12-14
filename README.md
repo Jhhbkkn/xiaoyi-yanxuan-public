@@ -37,3 +37,9 @@ npm run dev
 - [第三方声明](THIRD_PARTY_NOTICES.md)
 
 本仓库的第三方代码按各自许可证分发。项目自有代码的开源许可证由项目权利人另行确定。
+
+## 在线演示
+
+[打开 GitHub Pages 演示](https://jhhbkkn.github.io/xiaoyi-yanxuan-public/)。可免登录搜索并对比两所虚构院校，在择校页点击“用示例条件生成方案”快速生成候选。评估仅展示虚构分数线与模考总分的差值。演示数据与计算在浏览器中运行。
+
+托管构建命令为 `cd frontend && npm ci && npm run build:pages`。GitHub Pages 从 `gh-pages` 分支根目录发布 `frontend/dist/` 的产物。线上版使用哈希路由，便于直接分享院校详情、对比和择校页面。

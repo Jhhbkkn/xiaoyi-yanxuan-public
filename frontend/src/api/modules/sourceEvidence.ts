@@ -1,3 +1,5 @@
+import { staticDemo } from '../staticDemo'
+import { demoEvidence } from '../staticDemoEvidence'
 import type { PreviewField, SchoolSupplement } from '../preview'
 import type { SelectionForm } from '@/features/recommendation/form'
 
@@ -52,9 +54,11 @@ async function requestAssessment<T extends EvidenceSummary>(ids: string[], form:
 }
 
 export function getEntryEvidence(ids: string[], form: SelectionForm, confirmedYears?: Record<string, number[]>): Promise<EvidenceContext> {
+  if (staticDemo) return Promise.resolve(demoEvidence(ids, form))
   return requestAssessment<SourceEvidence>(ids, form, false, confirmedYears)
 }
 
 export function getAssessmentSummaries(ids: string[], form: SelectionForm, confirmedYears?: Record<string, number[]>): Promise<EvidenceContext<EvidenceSummary>> {
+  if (staticDemo) return Promise.resolve(demoEvidence(ids, form))
   return requestAssessment<EvidenceSummary>(ids, form, true, confirmedYears)
 }

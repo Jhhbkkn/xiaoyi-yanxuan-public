@@ -4,8 +4,18 @@ import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 
+let brandBase = '/'
+
 export default defineConfig({
-  plugins: [vue(), tailwindcss()],
+  plugins: [vue(), tailwindcss(), {
+    name: 'public-brand-base',
+    apply: 'build',
+    configResolved(config) { brandBase = config.base },
+    renderChunk(code) {
+      if (brandBase === '/') return null
+      return code.replace(/(["'`])\/brand\//g, `$1${brandBase}brand/`)
+    },
+  }],
   server: { proxy: { '/api': 'http://127.0.0.1:8080' } },
   resolve: {
     alias: {

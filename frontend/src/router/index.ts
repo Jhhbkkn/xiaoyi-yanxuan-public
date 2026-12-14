@@ -1,4 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
+import { staticDemo } from '@/api/staticDemo'
 
 import PublicLayout from '@/layouts/PublicLayout.vue'
 import HomeView from '@/views/HomeView.vue'
@@ -23,7 +24,7 @@ const AdminOperationsView = () => import('@/views/AdminOperationsView.vue')
 import { installRouterGuards } from './guards'
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: staticDemo ? createWebHashHistory(import.meta.env.BASE_URL) : createWebHistory(import.meta.env.BASE_URL),
   scrollBehavior: () => ({ top: 0 }),
   routes: [
     { path: '/', name: 'home', component: HomeView, meta: { title: '首页', description: '小怡研选考研择校智能助手', section: 'public' } },

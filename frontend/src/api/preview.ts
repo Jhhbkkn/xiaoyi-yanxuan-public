@@ -1,3 +1,4 @@
+import { demoSchoolPage, emptySupplement, schools, staticDemo } from './staticDemo'
 import { ensureWorkspaceMeta } from '@/api/modules/workspace'
 export interface PreviewField {
   raw: string | number | null; shared: string | null; status?: string
@@ -10,6 +11,7 @@ let cached: Promise<PreviewSchool[]> | undefined
 let cachedAt = 0
 export function invalidatePreviewSchools() { cached = undefined; cachedAt = 0 }
 export async function getPreviewSchools(): Promise<PreviewSchool[]> {
+  if (staticDemo) return schools
   await ensureWorkspaceMeta()
   if (Date.now() - cachedAt > 30_000) cached = undefined
   if (!cached) { cachedAt = Date.now(); cached = fetch('/api/universities/source-records').then(async response => {
@@ -32,17 +34,24 @@ async function getData<T>(url: string): Promise<T> {
   return body.data
 }
 export function getSchoolPage(page: number, keyword: string, province: string, sort: string, category = ''): Promise<SchoolPage> {
+  if (staticDemo) return Promise.resolve(demoSchoolPage(page, keyword, province, sort, category))
   const params = new URLSearchParams({ page: String(page), size: '8', keyword, province, sort, category })
   return getData<SchoolPage>(`/api/universities/source-records/page?${params}`)
 }
-export function getProvinces(): Promise<string[]> { return getData<string[]>('/api/universities/source-records/provinces') }
+export function getProvinces(): Promise<string[]> { return staticDemo ? Promise.resolve(['江苏', '浙江']) : getData<string[]>('/api/universities/source-records/provinces') }
 export async function getPreviewSchool(name: string): Promise<PreviewSchool> {
+  if (staticDemo) {
+    const school = schools.find(item => item.name === name)
+    if (!school) throw new Error('未找到演示院校')
+    return school
+  }
   await ensureWorkspaceMeta()
   return getData<PreviewSchool>(`/api/universities/source-records/${encodeURIComponent(name)}`)
 }
 
 export interface MajorOption { name: string; aliases: string[] }
 export function getMajorOptions(): Promise<MajorOption[]> {
+  if (staticDemo) return Promise.resolve([{ name: '计算机技术', aliases: ['085404'] }])
   return getData<MajorOption[]>('/api/universities/source-records/major-options')
 }
 
@@ -98,6 +107,7 @@ export interface TransferAdmission {
 }
 export interface SchoolSupplement { structured?: boolean; formatVersion?: number; transfers?: TransferAdmission[]; annual: AnnualSupplement[]; rules: RetestSupplement[]; finance: FinanceSupplement[] }
 export function getSchoolSupplement(name: string, recordId?: string): Promise<SchoolSupplement> {
+  if (staticDemo) return Promise.resolve(emptySupplement)
   const query = recordId ? `?${new URLSearchParams({recordId})}` : ''
   return getData<SchoolSupplement>(`/api/universities/source-records/${encodeURIComponent(name)}/supplement${query}`)
 }

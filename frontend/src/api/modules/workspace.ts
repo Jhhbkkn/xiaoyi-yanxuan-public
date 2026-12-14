@@ -1,3 +1,4 @@
+import { staticDemo } from '../staticDemo'
 import { http } from '../http'
 import { ref } from 'vue'
 export const workspaceMinDataYear=ref<number|null>(null)
@@ -14,7 +15,9 @@ export interface WorkspaceMeta {
 }
 
 export async function getWorkspaceMeta(): Promise<WorkspaceMeta> {
-  const response = await http.request<{ success: boolean; data: WorkspaceMeta }>({ url: '/workspace/meta', method: 'GET' })
+  const response = staticDemo
+    ? { data: { data: { minDataYear: 2000, browsingLimit: 100, maxComparisonEntries: 4, maxComparisonSchemes: 12, maxSelectionSchemes: 8 } } }
+    : await http.request<{ success: boolean; data: WorkspaceMeta }>({ url: '/workspace/meta', method: 'GET' })
   metadata=response.data.data
   workspaceMinDataYear.value=metadata.minDataYear
   fetchedAt=Date.now()

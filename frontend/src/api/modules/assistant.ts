@@ -1,3 +1,4 @@
+import { staticDemo } from '../staticDemo'
 import { http } from '../http'
 
 export interface AssistantRecord { recordId: string; school: string; college: string; campus: string; dataYear: number | null; planYear: number | null }
@@ -16,6 +17,7 @@ export interface AssistantReply {
 }
 interface Envelope<T> { success: boolean; data: T; message?: string }
 export async function getAssistantStatus(): Promise<AssistantStatus> {
+  if (staticDemo) return { ready: false, provider: '', model: '', loginRequired: false }
   const { data } = await http.get<Envelope<AssistantStatus>>('/assistant/status')
   if (!data.success) throw new Error(data.message || '无法读取 AI 服务状态。')
   return data.data
