@@ -45,7 +45,7 @@ async function save(){if(savingPlan.value)return;savingPlan.value=true;notice.va
 </script>
 <template>
   <section class="selection-results" aria-label="择校候选方案">
-    <div class="result-heading"><div><span>真实资料筛选 · 待核对</span><h2>你的择校候选方案</h2></div><button type="button" class="secondary-button" :disabled="savingPlan" @click="save"><Bookmark :size="16" />收藏方案</button></div>
+    <div class="result-heading"><div><span>演示资料筛选 · 待核对</span><h2>你的择校候选方案</h2></div><button type="button" class="secondary-button" :disabled="savingPlan" @click="save"><Bookmark :size="16" />收藏方案</button></div>
     <div class="result-stats"><div><strong>{{ plan.searchedSchoolCount }}</strong><span>已检索院校</span></div><div><strong>{{ overviewCount }}</strong><span>综合短名单</span></div><div><strong>{{ availableYears }}</strong><span>当前名单录取资料年份</span></div></div>
     <p class="result-basis">结合意向和模考，从全国院校中筛出短名单。冲刺、稳妥、保底各最多 {{ referenceLimit }} 所，每档同一所学校只展示一个专业。</p>
     <p class="result-basis">{{ englishAssessment(plan.form) }}</p>

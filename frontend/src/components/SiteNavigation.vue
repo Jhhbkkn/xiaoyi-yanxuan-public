@@ -16,7 +16,7 @@ const navigation = [
   { to: '/recommend', label: '智能择校' },
   { to: '/compare', label: '院校对比' },
   { to: '/profile', label: '个人中心' },
-]
+].filter(item => !staticDemo || item.to !== '/profile')
 </script>
 
 <template>

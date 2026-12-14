@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { staticDemo } from '@/api/staticDemo'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import SiteHeader from '@/components/SiteHeader.vue'
 
@@ -12,7 +13,7 @@ const route = useRoute()
     <main id="app-main" tabindex="-1"><RouterView /></main>
     <footer class="border-t py-6 text-sm text-muted-foreground">
       <div class="page-shell flex flex-wrap items-center justify-between gap-2">
-        <span>小怡研选 · 考研择校智能助手</span><div class="flex gap-5"><RouterLink to="/feedback">问题反馈</RouterLink><span>让每一步选择都有依据</span></div>
+        <span>小怡研选 · 考研择校智能助手</span><div class="flex gap-5"><RouterLink v-if="!staticDemo" to="/feedback">问题反馈</RouterLink><span>让每一步选择都有依据</span></div>
       </div>
     </footer>
   </div>
