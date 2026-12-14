@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-blush: var(--blush);
+  --color-gold: var(--gold);
+  --color-surface: var(--surface);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-glow: var(--shadow-glow);
+}
+
+:root {
+  color-scheme: light;
+  --brand: #713b88;
+  --brand-soft: #b77bd0;
+  --button: #9253ad;
+  --paper: #f8f3ff;
+  --surface: #ffffff;
+  --blush: #f5d9ed;
+  --gold: #ffc85c;
+  --text: #35243f;
+  --muted-text: #786a82;
+  --soft-line: #eadcf3;
+  --control-line: #a27bb8;
+  --background: var(--paper);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--button);
+  --primary-foreground: #ffffff;
+  --secondary: #efe4f7;
+  --secondary-foreground: var(--brand);
+  --muted: #f1eaf6;
+  --muted-foreground: var(--muted-text);
+  --accent: #f5e8f4;
+  --accent-foreground: var(--brand);
+  --destructive: #b33d62;
+  --destructive-foreground: #ffffff;
+  --border: var(--soft-line);
+  --input: var(--control-line);
+  --ring: var(--brand);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: "YouYuan", "STYuanti-SC-Bold", "Microsoft YaHei", sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 26px;
+  --shadow-soft: 0 16px 50px rgb(91 46 113 / 10%);
+  --shadow-glow: 0 18px 42px rgb(146 83 173 / 24%);
+  --content-max: 82rem;
+}
+
+@layer base {
+  *, *::before, *::after {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    min-width: 320px;
+    background: var(--paper);
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  button, input, select, textarea { font: inherit; }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  /* 路由切换将焦点移到主内容，避免为整个页面绘制控件焦点框。 */
+  main[tabindex="-1"]:focus { outline: none; }
+
+  ::selection {
+    color: var(--primary-foreground);
+    background: var(--brand);
+  }
+}
+
+@layer components {
+  .page-shell {
+    width: min(calc(100% - 3rem), var(--content-max));
+    margin-inline: auto;
+  }
+
+  .skip-link {
+    @apply fixed top-3 left-3 z-50 -translate-y-24 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white;
+  }
+
+  .skip-link:focus { @apply translate-y-0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

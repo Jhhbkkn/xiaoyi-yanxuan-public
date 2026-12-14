@@ -1,0 +1,116 @@
+# Dependencies, build output and package-manager caches
+node_modules/
+dist/
+dist-ssr/
+target/
+build/
+out/
+.vite/
+.vite-temp/
+.cache/
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+*.tsbuildinfo
+
+# Local environment and credentials (commit sanitized examples only)
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+.npmrc
+.pypirc
+.netrc
+_netrc
+.git-credentials
+credentials.json
+credentials.*.json
+service-account*.json
+application-local.*
+application-secrets.*
+.ssh/
+.aws/
+.azure/
+secrets/
+credentials/
+*.pem
+*.key
+*.pub
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+
+# Logs, temporary files and backups
+logs/
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+tmp/
+temp/
+
+# Test and coverage output
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# IDE and local development-tool state
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.history/
+.agents/
+.codex/
+.claude/
+
+# Local databases and exports (keep source schemas and migrations)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+backups/
+dumps/
+/data/421所招生单位资料/
+/data/sources/
+
+# Archived original brand PNGs and retired preview dump (kept locally outside public/)
+/assets/brand-originals/
+/assets/legacy-preview-data/
+
+# Regenerable review/audit JSONL dumps and large raw verification snapshots
+# (keep summary, correction decisions, progress/reviews ledgers, and sources/index.json)
+/backend/data/handbook-review/*.jsonl
+!/backend/data/handbook-review/shared-continuation-additions.jsonl
+/backend/data/official-verification/pending-facts.jsonl
+/backend/data/official-verification/sources/*
+!/backend/data/official-verification/sources/index.json
+
+# Operating-system metadata
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/

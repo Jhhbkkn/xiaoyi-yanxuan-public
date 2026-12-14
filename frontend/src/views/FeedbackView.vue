@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
+import { accountApi, feedbackLabels, type Feedback, type Page } from '@/api/modules/operations'
+const route = useRoute(), category = ref('DATA'), content = ref(''), pagePath = ref(typeof route.query.page === 'string' && route.query.page.startsWith('/') ? route.query.page.split(/[?#]/)[0] : '')
+const records = ref<Feedback[]>([]), page = ref(1), total = ref(0), busy = ref(false), error = ref(''), notice = ref('')
+async function load() { try { const data = await accountApi<Page<Feedback>>(`feedback?page=${page.value}`); records.value = data.records; total.value = data.total } catch(e) { error.value = (e as Error).message } }
+onMounted(load)
+async function submit() { busy.value = true; error.value = ''; notice.value = ''; try { await accountApi('feedback', { category: category.value, content: content.value.trim(), pagePath: pagePath.value }); content.value = ''; notice.value = '反馈已提交，可在下方查看处理进展。'; page.value = 1; await load() } catch(e) { error.value = (e as Error).message } finally { busy.value = false } }
+async function turn(step:number) { page.value += step; await load() }
+</script>
+<template><div class="mx-auto max-w-3xl py-10"><div class="account-card"><p class="text-sm font-semibold text-primary">一起完善小怡研选</p><h1>问题与建议</h1><p class="muted">资料问题请写明学校、学院、专业记录和年份，并附上官方来源链接。请勿填写密码、授权码或其他敏感信息。</p><p v-if="error" class="error" role="alert">{{ error }}</p><p v-if="notice" class="notice" role="status">{{ notice }}</p>
+<form @submit.prevent="submit"><label>反馈类型<select v-model="category" aria-label="反馈类型"><option value="DATA">资料纠错</option><option value="BUG">使用问题</option><option value="SUGGESTION">功能建议</option><option value="OTHER">其他</option></select></label><label>问题描述<textarea v-model="content" rows="5" maxlength="2000" required /></label><label>相关页面（可选）<input v-model="pagePath" placeholder="/schools/…" maxlength="500" /></label><button class="primary" :disabled="busy">{{ busy ? '正在提交…' : '提交反馈' }}</button></form>
+<section><div class="flex flex-wrap items-center justify-between gap-3"><h2>我的反馈</h2><button @click="load">刷新进展</button></div><p v-if="!records.length" class="muted">还没有反馈记录。</p><article v-for="item in records" :key="item.id"><div class="flex flex-wrap justify-between gap-2"><strong>{{ feedbackLabels[item.category] }} · {{ feedbackLabels[item.status_text] }}</strong><time>{{ new Date(item.created_at).toLocaleString('zh-CN') }}</time></div><p>{{ item.content_text }}</p><p v-if="item.page_path" class="muted">相关页面：{{ item.page_path }}</p><p v-if="item.reply_text" class="reply">管理员回复：{{ item.reply_text }}</p></article><div class="links"><button :disabled="page <= 1" @click="turn(-1)">上一页</button><span>第 {{ page }} 页 / 共 {{ total }} 条</span><button :disabled="page * 20 >= total" @click="turn(1)">下一页</button><RouterLink to="/profile">个人中心</RouterLink></div></section></div></div></template>
+<style scoped src="@/styles/account.css"></style>

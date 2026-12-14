@@ -1,0 +1,18 @@
+<script setup lang="ts">
+import { Clock3, ChevronRight } from '@lucide/vue'
+import { useBrowsingStore } from '@/stores/browsing'
+import { useGuestMigrationStore } from '@/stores/guestMigration'
+const browsing = useBrowsingStore()
+const migration = useGuestMigrationStore()
+const date = (value: string) => new Date(value).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+</script>
+<template>
+  <section class="history page-shell"><RouterLink class="back" to="/profile">← 返回个人中心</RouterLink><header><div><h1>我的浏览记录</h1><p>{{ browsing.signedIn ? `登录后新产生的浏览会自动记入账号，最多保留 ${browsing.limit} 条。` : '未登录：浏览记录仅保存在当前浏览器，登录后可迁移到账号。' }}</p><p v-if="browsing.signedIn" class="sync" :class="`is-${browsing.status}`">{{ browsing.statusText }}<button v-if="browsing.status === 'error'" type="button" @click="browsing.retry">重试</button></p></div><div class="header-actions"><button v-if="browsing.signedIn" type="button" @click="migration.manual()">迁移本机记录</button><button v-if="browsing.records.length" type="button" @click="browsing.clear">清空记录</button></div></header>
+    <section v-if="browsing.status==='conflict'" class="records" role="status"><p>浏览记录在另一处发生变化，本机待同步操作已保留。</p><button @click="browsing.useLocal">使用本机操作</button> · <button @click="browsing.useCloud">使用云端</button> · <button @click="browsing.reselect">重新选择</button><p>{{ browsing.error }}</p></section>
+    <div v-if="!browsing.records.length" class="empty"><Clock3 :size="32" /><h2>还没有浏览记录</h2><p>去看看感兴趣的院校和专业，足迹会保存在这里。</p><RouterLink to="/schools">浏览院校 →</RouterLink></div>
+    <div v-else class="records"><div v-for="item in browsing.records" :key="item.itemKey" class="record"><RouterLink :to="{ name: 'school-detail', params: { id: item.school }, query: item.majorId ? { major: item.majorId } : {} }"><Clock3 :size="20" /><span><strong>{{ item.major || item.school }}</strong><small>{{ item.major ? item.school + ' · 专业' : '院校' }} · {{ date(item.viewedAt) }}</small></span><ChevronRight :size="18" /></RouterLink><button class="record-delete" type="button" :aria-label="`删除 ${item.major || item.school} 的浏览记录`" @click="browsing.remove(item.itemKey)">删除</button></div></div>
+  </section>
+</template>
+<style scoped>
+.history{min-height:75vh;padding-block:2.5rem 5rem;color:#594568}.back{color:#824ab7;font-size:.85rem}header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin:1.5rem 0}h1{font-size:2rem;font-weight:800;color:#553079}header p,.empty p{color:#887394;font-size:.85rem;line-height:1.7;margin-top:.5rem}.sync{display:inline-flex;align-items:center;gap:8px;color:#7f5a97}.sync.is-pending{color:#8a6aa0}.sync.is-saved{color:#3f7d5f}.sync.is-error{color:#a86343}.sync button{text-decoration:underline;font-weight:650}.header-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px}header button{color:#824ab7;white-space:nowrap;font-size:.8rem}.empty,.records{background:white;border:1px solid #eee4f5;border-radius:1.2rem;padding:1.5rem}.empty{text-align:center;padding:3rem 1rem}.empty svg{margin:auto;color:#ab80ce}.empty h2{margin-top:1rem;font-weight:700}.empty a{display:inline-block;color:#824ab7;margin-top:1rem}.record{display:flex;align-items:center;border-bottom:1px solid #f0e9f5}.record:last-child{border:0}.record>a{display:flex;flex:1;align-items:center;gap:.8rem;padding:1rem 0;min-width:0}.record>a>svg{color:#ab80ce;flex-shrink:0}.record>a>svg:last-child{margin-left:auto}.record strong,.record small{display:block;overflow-wrap:anywhere}.record small{color:#887394;font-size:.75rem;margin-top:.3rem}.record-delete{color:#a97fb7;font-size:.75rem;padding:6px 8px;margin-left:8px;flex-shrink:0}.record-delete:hover{color:#b83656}
+</style>

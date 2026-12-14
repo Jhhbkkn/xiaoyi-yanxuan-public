@@ -1,0 +1,70 @@
+.comparison-drawer[data-slot='sheet-content']{width:min(600px,100vw)!important;max-width:none!important;background:#fdfaff;color:#614077;gap:0;overflow:hidden}
+.comparison-drawer [data-slot='sheet-header']{padding:27px 26px 18px;border-bottom:1px solid #eee0f5}
+.comparison-drawer [data-slot='sheet-title']{font-size:21px;color:#633785;font-weight:750}
+.comparison-drawer [data-slot='sheet-description']{font-size:14px;line-height:1.8;color:#a184b1;margin-top:7px}
+.comparison-drawer .picker-body{flex:1;min-height:0;overflow:auto;padding:22px 26px 30px}
+.comparison-drawer .picker-state{padding:45px 10px;text-align:center;font-size:14px;color:#a084b2;line-height:1.9}
+.comparison-drawer .picker-state button{margin-top:15px}
+.comparison-drawer .picker-search{display:flex;align-items:center;gap:8px;border:1px solid #dec7ed;border-radius:11px;background:white;padding:0 12px;color:#b092c1}
+.comparison-drawer .picker-search input{padding:12px 0;min-width:0;width:100%;border:0;outline:0;background:transparent;font-size:14px;color:#76518e}
+.comparison-drawer .picker-filter{display:flex;gap:10px;margin:17px 0 15px}
+.comparison-drawer .picker-filter button{display:flex;align-items:center;gap:5px;font-size:14px;color:#a184b2;border:1px solid #e7d6f0;border-radius:20px;padding:7px 15px;background:white}
+.comparison-drawer .picker-filter button[aria-pressed='true']{background:#f3e7fb;border-color:#c59be1;color:#9257b2}
+.comparison-drawer .picker-caption{font-size:13px;color:#aa8eb9;line-height:1.8;margin:10px 0 15px}
+.comparison-drawer .picker-options{display:grid;gap:10px}
+.comparison-drawer .picker-option{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:1px solid #ebddf4;border-radius:12px;background:white;text-align:left;color:#aa79c4}
+.comparison-drawer .picker-option:hover{border-color:#c59bdf;background:#fcf8ff}
+.comparison-drawer .picker-option>span:not(.picker-icon):not(.choose-label){flex:1;min-width:0}
+.comparison-drawer .picker-option strong{display:block;font-size:15px;font-weight:650;color:#75508d;overflow-wrap:anywhere;line-height:1.6}
+.comparison-drawer .picker-option small{display:block;font-size:12px;color:#ac93b9;line-height:1.7;margin-top:3px}
+.comparison-drawer .choose-label{margin-left:auto;flex:none;font-size:13px;color:#a875c5}
+.comparison-drawer .picker-icon{display:grid;place-items:center;width:43px;height:43px;flex:none;border:1px solid #eadcf4;background:#faf5fe;border-radius:12px;color:#ad80cb}
+.comparison-drawer .picker-pagination{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:13px;color:#a286b1;margin-top:20px}
+.comparison-drawer .picker-pagination>span{margin-right:auto}
+.comparison-drawer .picker-pagination button{padding:6px 10px;border:1px solid #e8d9f1;border-radius:7px;background:white}
+.comparison-drawer button:disabled{opacity:.45;cursor:default}
+.comparison-drawer .picker-breadcrumb{display:flex;gap:12px;align-items:flex-start;margin-bottom:20px;font-size:13px;color:#aa8db9;line-height:1.7}
+.comparison-drawer .picker-breadcrumb button{display:flex;align-items:center;flex:none;gap:2px;color:#9562b0}
+.comparison-drawer .picker-body>h3{font-size:17px;font-weight:700;color:#805195;margin-bottom:16px}
+.comparison-drawer .picker-confirm{display:grid;gap:0;border:1px solid #e9d9f3;border-radius:12px;overflow:hidden;background:white}
+.comparison-drawer .picker-confirm>div{display:grid;grid-template-columns:128px minmax(0,1fr);gap:10px;padding:13px 16px;border-bottom:1px solid #f0e8f6;font-size:14px;line-height:1.7}
+.comparison-drawer .picker-confirm>div:last-child{border:0}
+.comparison-drawer .picker-confirm dt{color:#ac8dbd}
+.comparison-drawer .picker-confirm dd{color:#7b568f;overflow-wrap:anywhere}
+.comparison-drawer .picker-scope-note{font-size:13px;line-height:1.8;color:#ad8e70;background:#fff7ee;padding:13px 15px;border-radius:10px;margin-top:17px}
+.comparison-drawer .picker-add{width:100%;margin-top:22px}
+.comparison-drawer .compare-primary,.comparison-drawer .compare-secondary,.comparison-dialog .compare-primary,.comparison-dialog .compare-secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:9px 17px;border-radius:22px;font-size:14px;font-weight:650;cursor:pointer}
+.comparison-drawer .compare-primary,.comparison-dialog .compare-primary{border:1px solid transparent;background:linear-gradient(110deg,#ad74cf,#8d4eb4);color:white}
+.comparison-drawer .compare-secondary,.comparison-dialog .compare-secondary{border:1px solid #c7a1df;background:white;color:#9d70b7}
+.comparison-drawer .assistant-context{margin:16px 24px;padding:11px 13px;border-radius:9px;background:#f5eafb;color:#a07db3;font-size:12px;line-height:1.8}
+.comparison-chat-log{flex:1;min-height:0;overflow:auto;padding:4px 24px 20px}
+.assistant-welcome{display:flex;gap:9px;align-items:flex-start;background:#f7f0fc;border:1px solid #eee0f6;padding:15px;border-radius:15px;color:#9b72b0;font-size:14px;line-height:1.9}
+.assistant-welcome svg{flex:none;color:#af80ca;margin-top:3px}
+.chat-message{display:grid;gap:12px;margin-top:23px;font-size:14px;line-height:1.9}
+.chat-question{max-width:85%;justify-self:end;padding:10px 15px;background:#eee0f9;color:#9665b2;border-radius:14px 14px 3px 14px;overflow-wrap:anywhere}
+.chat-answer{padding:14px 16px;border:1px solid #ebdef4;border-radius:14px 14px 14px 3px;background:white;color:#a080b2;white-space:pre-line;overflow-wrap:anywhere}
+.suggested-questions{display:flex;flex-wrap:wrap;gap:6px;padding:10px 24px}
+.suggested-questions button{font-size:12px;padding:6px 9px;border:1px solid #e5d2f0;border-radius:15px;color:#ad86c1;background:white}
+.comparison-chat-form{display:flex;align-items:center;gap:9px;padding:0 24px}
+.comparison-chat-form input{min-width:0;flex:1;border:1px solid #dfc7ed;border-radius:21px;background:white;color:#825c98;font-size:14px;padding:11px 14px}
+.comparison-chat-form button{flex:none;display:grid;place-items:center;width:39px;height:39px;border-radius:50%;color:white;background:#a771c6}
+.chat-caption{font-size:12px;line-height:1.8;color:#b298bf;padding:10px 24px 20px}
+.saved-comparison{padding:17px;border:1px solid #e8d7f1;border-radius:13px;background:white;margin-bottom:14px}
+.saved-comparison h3{font-size:17px;font-weight:700;color:#835a9b;margin-bottom:5px}
+.saved-comparison small{font-size:12px;color:#b298bf}
+.saved-comparison p{font-size:13px;line-height:1.8;color:#a789b8;margin-top:6px}
+.saved-comparison>div{display:flex;gap:9px;justify-content:flex-end;margin-top:15px}
+.comparison-dialog[data-slot='dialog-content']{max-width:620px;width:calc(100vw - 32px);max-height:90dvh;overflow:auto;border-radius:20px;color:#7a518f;background:#fdfaff}
+.comparison-dialog [data-slot='dialog-title']{font-size:21px;color:#70408b}
+.comparison-dialog [data-slot='dialog-description']{font-size:14px;line-height:1.8;color:#a184b1}
+.comparison-dialog .scheme-name{display:grid;gap:8px;font-size:14px;color:#8a649f}
+.comparison-dialog .scheme-name input{border:1px solid #dec6eb;border-radius:10px;background:white;padding:11px 13px;color:#815b98;font-size:15px;width:100%}
+.comparison-dialog .comparison-caption{font-size:13px;line-height:1.8;color:#a68ab6}
+.comparison-dialog .comparison-error{font-size:14px;color:#b4617f}
+.comparison-dialog .dialog-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:8px}
+.report-summary{display:flex;align-items:center;gap:15px;padding:22px 17px;border:1px solid #e8d7f1;border-radius:13px;background:white;color:#ad81c6}
+.report-summary svg{flex:none}
+.report-summary strong{font-size:16px;color:#9164aa}
+.report-summary p{font-size:14px;color:#a386b2;margin-top:6px}
+.report-summary small{display:block;font-size:12px;color:#b298bf;line-height:1.8;margin-top:8px}
+@media(max-width:600px){.comparison-drawer [data-slot='sheet-header']{padding:25px 20px 16px}.comparison-drawer .picker-body{padding:20px 18px}.comparison-drawer .picker-confirm>div{grid-template-columns:100px minmax(0,1fr);padding:11px 13px}.comparison-drawer .picker-option{padding:12px;gap:10px}.comparison-drawer .picker-option strong{font-size:14px}.comparison-chat-log{padding-inline:18px}.comparison-drawer .assistant-context{margin-inline:18px}.suggested-questions,.comparison-chat-form{padding-inline:18px}.chat-caption{padding-inline:18px}.comparison-dialog .dialog-actions{flex-wrap:wrap}.comparison-dialog .dialog-actions>button{flex:1}}

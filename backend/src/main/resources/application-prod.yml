@@ -1,0 +1,16 @@
+# Activate explicitly on the server: SPRING_PROFILES_ACTIVE=prod.
+# Nginx terminates HTTPS; the backend remains accessible on loopback only.
+server:
+  address: 127.0.0.1
+  forward-headers-strategy: native
+  tomcat:
+    remoteip:
+      internal-proxies: '127\.0\.0\.1|0:0:0:0:0:0:0:1|::1'
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
